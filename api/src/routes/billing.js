@@ -4,6 +4,7 @@ const { prisma } = require('../services/core/database');
 const { handleValidation } = require('../middleware/handle-validation');
 const billing = require('../services/billing/stripe');
 const { getUsageSummary } = require('../services/ai/usage');
+const { getUserPlan } = require('../services/billing/entitlements');
 
 const frontend = () => (process.env.FRONTEND_URL || 'https://app.foligo.org').replace(/\/$/, '');
 const fail = (res, error, message) => res.status(error.status || 500).json({ error: error.status === 503 ? error.message : message });
@@ -14,12 +15,13 @@ const router = express.Router();
 router.get('/plans', async (req, res) => {
   try {
     const subscription = await prisma.userSubscription.findUnique({ where: { userId: req.user.id } });
-    const plans = billing.getPlans().filter(plan => plan.priceId);
-    const invalidPlan = plans.some(plan => plan.monthlyRequests == null || plan.monthlyCostUsd == null);
+    const plans = billing.getPlans();
+    const invalidPlan = plans.filter(plan => plan.priceId).some(plan => plan.monthlyRequests == null || plan.monthlyCostUsd == null);
     if (invalidPlan) return res.status(503).json({ error: 'Billing plan limits are not configured safely' });
     res.json({
       enabled: billing.billingEnabled(),
       plans: plans.map(billing.publicPlan),
+      currentPlanKey: (await getUserPlan(req.user.id)).key,
       subscription: subscription && {
         planKey: subscription.planKey, status: subscription.status,
         currentPeriodEnd: subscription.currentPeriodEnd, cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,

@@ -55,8 +55,24 @@
                 "value": "0.10"
               },
               {
-                "name": "BILLING_PLANS",
-                "value": "[{\"key\":\"pro\",\"name\":\"Foligo Pro\",\"priceId\":\"price_1UYwjsJALC4njetQ5GqMm2gr\",\"monthlyRequests\":300,\"monthlyTokens\":null,\"monthlyCostUsd\":2},{\"key\":\"max\",\"name\":\"Foligo Max\",\"priceId\":\"price_1UYwjsJALC4njetQhOqk5yF0\",\"monthlyRequests\":1500,\"monthlyTokens\":null,\"monthlyCostUsd\":8}]"
+                "name": "STRIPE_PRICE_IDLE",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "foligo-staging-api",
+                    "key": "STRIPE_PRICE_IDLE",
+                    "optional": true
+                  }
+                }
+              },
+              {
+                "name": "STRIPE_PRICE_STUDENT",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "foligo-staging-api",
+                    "key": "STRIPE_PRICE_STUDENT",
+                    "optional": true
+                  }
+                }
               }
             ]
           }

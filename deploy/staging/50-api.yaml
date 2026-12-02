@@ -63,8 +63,11 @@ spec:
               value: "10"
             - name: BILLING_FREE_MONTHLY_COST_USD
               value: "0.10"
-            - name: BILLING_PLANS
-              value: '[{"key":"pro","name":"Foligo Pro","priceId":"price_1UYwjsJALC4njetQ5GqMm2gr","monthlyRequests":300,"monthlyTokens":null,"monthlyCostUsd":2},{"key":"max","name":"Foligo Max","priceId":"price_1UYwjsJALC4njetQhOqk5yF0","monthlyRequests":1500,"monthlyTokens":null,"monthlyCostUsd":8}]'
+            # Price IDs of the sandbox Prices for Idle Hosting ($1.50/mo) and Student Plan ($14/mo).
+            - name: STRIPE_PRICE_IDLE
+              valueFrom: {secretKeyRef: {name: foligo-staging-api, key: STRIPE_PRICE_IDLE, optional: true}}
+            - name: STRIPE_PRICE_STUDENT
+              valueFrom: {secretKeyRef: {name: foligo-staging-api, key: STRIPE_PRICE_STUDENT, optional: true}}
           readinessProbe: {httpGet: {path: /health, port: web}, periodSeconds: 5, failureThreshold: 30}
           resources: {requests: {cpu: 100m, memory: 384Mi}, limits: {memory: 1536Mi}}
 ---

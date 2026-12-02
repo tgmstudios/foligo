@@ -93,6 +93,14 @@ test('unknown active subscription price fails closed without granting a plan', a
   expect(mockDb.stripeEvent.upsert).not.toHaveBeenCalled();
 });
 
+test('Idle Hosting grants no server AI conversations', async () => {
+  process.env.STRIPE_PRICE_IDLE = 'price_idle';
+  mockStripe.webhooks.constructEvent.mockReturnValue({ id: 'evt_idle', type: 'customer.subscription.updated', data: { object: sub({ items: { data: [{ price: { id: 'price_idle' }, current_period_end: 1800000000 }] } }) } });
+  await post().send('{}').expect(200);
+  expect(mockDb.userAiUsagePolicy.upsert).toHaveBeenCalledWith(expect.objectContaining({ update: { unlimited: false, monthlyRequests: 0, monthlyTokens: null, monthlyCostUsd: 0 } }));
+  delete process.env.STRIPE_PRICE_IDLE;
+});
+
 test('replayed events are not reprocessed', async () => {
   mockStripe.webhooks.constructEvent.mockReturnValue({ id: 'evt_1', type: 'customer.subscription.updated', data: { object: sub() } });
   mockDb.stripeEvent.findUnique.mockResolvedValue({ id: 'evt_1' });

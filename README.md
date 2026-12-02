@@ -17,6 +17,16 @@ Foligo transforms how professionals create portfolio content through cutting-edg
 - **Access content on iOS devices**
 - **Track and auto-fill job applications with the GoApply browser extension**
 
+## 💳 Pricing Plans
+
+| Plan | Price | What you get |
+| --- | --- | --- |
+| **Free** | $0 | Basic voice capture and a live portfolio website, with limited AI conversations per month and limited media uploads |
+| **Idle Hosting** | $1.50/month | Keeps a finished portfolio live and indexed; no new AI conversations |
+| **Student Plan** | $14/month | Full access: ongoing voice capture, resume generation, job matching, cover letters, and GoApply application autofill |
+
+Plans and their entitlements are defined in `api/src/services/billing/plans.js` (see [api/docs/BILLING_STRIPE.md](api/docs/BILLING_STRIPE.md) for Stripe setup).
+
 ## 🏗️ Architecture
 
 Foligo is built as a microservices architecture with the following components:

@@ -6,6 +6,7 @@ const { body, validationResult } = require('express-validator');
 const { prisma } = require('../../services/core/database');
 const { uploadFile, deleteFile, getFileUrl, minioClient, BUCKET_NAME } = require('../../services/core/minio');
 const { authenticateToken, authorizeProjectAccess } = require('../../middleware/auth');
+const { enforceMediaLimit } = require('../../services/billing/entitlements');
 
 const router = express.Router();
 
@@ -90,6 +91,7 @@ const upload = multer({
  */
 router.post('/projects/:projectId/media', 
   authorizeProjectAccess('EDITOR'),
+  enforceMediaLimit,
   upload.single('file'),
   async (req, res) => {
     try {
@@ -176,6 +178,7 @@ router.post('/projects/:projectId/media',
  */
 router.post('/media',
   authenticateToken, 
+  enforceMediaLimit,
   upload.single('file'),
   async (req, res) => {
     try {

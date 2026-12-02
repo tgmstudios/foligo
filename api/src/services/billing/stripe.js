@@ -2,25 +2,18 @@ const Stripe = require('stripe');
 const { prisma } = require('../core/database');
 const { userLock } = require('../ai/usage');
 
-// Plans come from BILLING_PLANS (JSON array):
-// [{"key":"pro","name":"Pro","priceId":"price_...","monthlyRequests":300,"monthlyTokens":null,"monthlyCostUsd":2}]
-// Paid plan limits must be explicit; null/omitted caps are not safe for an active subscription.
-// Missing/ended subscriptions receive a finite free policy, never the unlimited default.
+// Plans come from the catalog in ./plans (Free, Idle Hosting, Student); Stripe price IDs
+// come from STRIPE_PRICE_* / BILLING_PLANS. Paid plan limits must be explicit; null caps are
+// not safe for an active subscription. Missing/ended subscriptions receive the finite Free
+// policy, never the unlimited default.
+const plans = require('./plans');
 const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 
-function getPlans() {
-  try {
-    const plans = JSON.parse(process.env.BILLING_PLANS || '[]');
-    return Array.isArray(plans) ? plans.filter(plan => plan && typeof plan.key === 'string') : [];
-  } catch { return []; }
-}
-const findPlan = key => getPlans().find(plan => plan.key === key) || null;
+const { getPlans, findPlan, publicPlan } = plans;
 function planByPrice(priceId) {
   if (!priceId) return null;
-  const plan = getPlans().find(candidate => candidate.priceId === priceId) || null;
-  return plan;
+  return getPlans().find(candidate => candidate.priceId === priceId) || null;
 }
-const publicPlan = ({ key, name, monthlyRequests = null, monthlyTokens = null, monthlyCostUsd = null }) => ({ key, name: name || key, monthlyRequests, monthlyTokens, monthlyCostUsd });
 
 let client;
 function stripe() {
@@ -29,12 +22,10 @@ function stripe() {
   }
   return client || (client = new Stripe(process.env.STRIPE_SECRET_KEY));
 }
-const billingEnabled = () => !!process.env.STRIPE_SECRET_KEY;
+const billingEnabled = plans.billingEnabled;
 
 async function applyPolicy(tx, userId, plan) {
-  const limits = plan
-    ? { unlimited: false, monthlyRequests: plan.monthlyRequests ?? null, monthlyTokens: plan.monthlyTokens ?? null, monthlyCostUsd: plan.monthlyCostUsd ?? null }
-    : { unlimited: false, monthlyRequests: Number(process.env.BILLING_FREE_MONTHLY_REQUESTS || 10), monthlyTokens: null, monthlyCostUsd: Number(process.env.BILLING_FREE_MONTHLY_COST_USD || 0.10) };
+  const limits = plans.policyLimits(plan);
   await userLock(tx, userId);
   await tx.userAiUsagePolicy.upsert({ where: { userId }, create: { userId, ...limits }, update: limits });
 }

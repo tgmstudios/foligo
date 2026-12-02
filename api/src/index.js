@@ -55,6 +55,7 @@ const { publicRouter: publicAnalyticsRoutes, router: analyticsRoutes } = require
 // Import middleware
 const errorHandler = require('./middleware/errorHandler');
 const { authenticateToken } = require('./middleware/auth');
+const { requireFeature } = require('./services/billing/entitlements');
 
 // Import services
 const { connectRedis } = require('./services/core/redis');
@@ -299,16 +300,19 @@ app.use('/api/billing', authenticateToken, require('./routes/billing'));
 app.use('/api/ai/personal', authenticateToken, require('./routes/ai/personal-ai'));
 app.use('/api/admin/ai-billing', authenticateToken, require('./routes/admin/admin-ai-billing'));
 // Extension page-filling agent (streaming, tool-calling)
-app.use('/api/ai/agent', authenticateToken, extensionAgentRoutes);
+app.use('/api/ai/agent', authenticateToken, requireFeature('goApply'), extensionAgentRoutes);
 // Old upload route deprecated - use /api/media instead
 // app.use('/api/upload', authenticateToken, uploadRoutes);
 // Media routes - most require auth, but /view endpoint is public
 app.use('/api', mediaRoutes);
 // Resume routes - require authentication
-app.use('/api/resume', authenticateToken, resumeRoutes);
+app.use('/api/resume/documents/:id/score', authenticateToken, requireFeature('jobMatching'));
+app.use('/api/resume', authenticateToken, requireFeature('resumes'), resumeRoutes);
 app.get('/api/resume/documents/:id/score', authenticateToken, resumeScoring.getLatestResumeScore);
 app.post('/api/resume/documents/:id/score', authenticateToken, resumeScoring.scoreResume);
-// GoApply routes - require authentication
+// GoApply routes - require authentication and the Student plan (cover letters / job assistant / tracker)
+app.use('/api/goapply/cover-letters', authenticateToken, requireFeature('coverLetters'));
+app.use('/api/goapply', authenticateToken, requireFeature('goApply'));
 app.use('/api/goapply', authenticateToken, goapplyJobAssistantRoutes);
 app.use('/api/goapply', authenticateToken, goapplyProfileRoutes);
 app.use('/api/goapply', authenticateToken, goapplyJobApplicationsRoutes);

@@ -1,4 +1,5 @@
 const { prisma } = require('../core/database');
+const plans = require('../billing/plans');
 
 class AiQuotaError extends Error {
   constructor(message, code = 'AI_USAGE_LIMIT_EXCEEDED') {
@@ -53,7 +54,8 @@ async function getUsageSummary(userId, date = new Date(), db = prisma) {
   ]);
   return {
     periodStart: start, periodEnd: end,
-    policy: policy || { unlimited: true, monthlyRequests: null, monthlyTokens: null, monthlyCostUsd: null },
+    // With billing enabled, users without a stored policy are on the Free plan, not unlimited.
+    policy: policy || (plans.billingEnabled() ? plans.policyLimits(null) : { unlimited: true, monthlyRequests: null, monthlyTokens: null, monthlyCostUsd: null }),
     groups: groups.map(group => ({ source: group.source, status: group.status, requests: group._count._all, unpricedRequests: group._count._all - (group._count.costUsd || 0), ...group._sum })),
   };
 }

@@ -6,10 +6,9 @@ p=json.loads((root/'deploy/staging/api-runtime-patch.json').read_text())
 env=p['spec']['template']['spec']['containers'][0]['env']
 assert len({e['name'] for e in env})==len(env),'duplicate runtime env vars'
 values={e['name']:e.get('value') for e in env}
-plans=json.loads(values['BILLING_PLANS'])
-assert {(x['key'],x['monthlyRequests'],x['monthlyCostUsd']) for x in plans}=={('pro',300,2),('max',1500,8)},'paid limits drifted'
+assert 'BILLING_PLANS' not in values,'plans come from the api plan catalog + STRIPE_PRICE_* (see api/docs/BILLING_STRIPE.md)'
 assert values['BILLING_FREE_MONTHLY_REQUESTS']=='10' and values['BILLING_FREE_MONTHLY_COST_USD']=='0.10','free limits drifted'
-for key in ['STRIPE_SECRET_KEY','STRIPE_PUBLISHABLE_KEY','STRIPE_WEBHOOK_SECRET']:
+for key in ['STRIPE_SECRET_KEY','STRIPE_PUBLISHABLE_KEY','STRIPE_WEBHOOK_SECRET','STRIPE_PRICE_IDLE','STRIPE_PRICE_STUDENT']:
  e=next(x for x in env if x['name']==key)
  assert e.get('valueFrom',{}).get('secretKeyRef',{}).get('name')=='foligo-staging-api','credential must be a runtime Secret reference'
 for name in ['50-api.yaml','60-dashboard.yaml','70-sites.yaml']:
