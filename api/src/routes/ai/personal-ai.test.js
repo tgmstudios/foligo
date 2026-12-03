@@ -58,7 +58,8 @@ test('subscription linking is explicitly unavailable by default', async () => {
   expect(oauth.requestUserCode).not.toHaveBeenCalled();
   const { body } = await request(app()).get('/personal/connections').expect(200);
   expect(body.codexLinkEnabled).toBe(false);
-  expect(body.claudeLinkReason).toMatch(/API key/);
+  expect(body).not.toHaveProperty('codexLinkReason');
+  expect(body).not.toHaveProperty('claudeLinkReason');
 });
 test('poll cannot consume another user login or a missing/expired login', async () => {
   process.env.AI_PERSONAL_CODEX_DEVICE_AUTH = 'true';

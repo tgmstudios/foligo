@@ -20,15 +20,12 @@
         <div class="sm:col-span-2"><button :disabled="busy" class="px-4 py-2 bg-primary-600 rounded text-white disabled:opacity-50">{{ busy ? 'Saving…' : 'Save personal connection' }}</button></div>
       </form>
       <div class="border-t border-gray-700 pt-4 space-y-3">
-        <h4 class="font-medium text-white">Codex / ChatGPT subscription</h4>
-        <p v-if="!codexEnabled" class="text-sm text-gray-400">{{ codexReason }}</p>
         <button v-if="codexEnabled && !login" type="button" :disabled="busy" class="px-4 py-2 bg-white text-black rounded disabled:opacity-50" @click="startLogin">Continue with ChatGPT</button>
         <div v-if="login" class="text-sm text-gray-300 space-y-3" aria-live="polite">
           <p>Open <a :href="login.verificationUrl" target="_blank" rel="noopener noreferrer" class="text-primary-400 underline">ChatGPT sign-in</a> and enter <strong class="font-mono text-white">{{ login.userCode }}</strong>.</p>
           <p>Waiting for approval. This code expires in 15 minutes.</p>
           <button type="button" class="text-gray-300 underline" @click="cancelLogin">Cancel sign-in</button>
         </div>
-        <p class="text-sm text-gray-400">{{ claudeReason }}</p>
       </div>
       <div v-if="usage" class="border-t border-gray-700 pt-4 text-sm text-gray-300 space-y-2">
         <h4 class="font-medium text-white">Server allowance this month</h4>
@@ -50,7 +47,7 @@ const providers = [{ value: 'openai', label: 'OpenAI' }, { value: 'anthropic', l
 const toast = useToast()
 const connections = ref<Connection[]>([])
 const loading = ref(true); const busy = ref(false); const error = ref('')
-const codexEnabled = ref(false); const codexReason = ref(''); const claudeReason = ref('')
+const codexEnabled = ref(false)
 const usage = ref<any>(null); const login = ref<any>(null)
 let timer: ReturnType<typeof setTimeout> | undefined
 let disposed = false
@@ -67,7 +64,7 @@ async function load() {
     const results = await Promise.allSettled([api.get('/ai/personal/connections'), api.get('/ai/personal/usage')])
     if (results[0].status === 'rejected') throw results[0].reason
     const data = results[0].value.data
-    connections.value = data.connections; codexEnabled.value = data.codexLinkEnabled; codexReason.value = data.codexLinkReason; claudeReason.value = data.claudeLinkReason
+    connections.value = data.connections; codexEnabled.value = data.codexLinkEnabled
     if (results[1].status === 'fulfilled') usage.value = results[1].value.data
     else error.value = 'Connections loaded, but usage could not be loaded. Reload to retry.'
   } catch (e) { error.value = message(e) } finally { loading.value = false }

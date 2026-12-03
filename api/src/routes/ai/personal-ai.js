@@ -20,8 +20,6 @@ router.get('/connections', async (req, res) => {
   try {
     const rows = await listPersonalConnections(req.user.id);
     res.json({ connections: rows.map(safeConnection), codexLinkEnabled: codexLinkEnabled(),
-      codexLinkReason: codexLinkEnabled() ? null : 'Subscription linking requires a supported local/open-source deployment. Hosted services require an approved OpenAI integration. A personal OpenAI API key works here.',
-      claudeLinkReason: 'Claude subscriptions cannot be linked to third-party apps. Use an Anthropic API key, billed separately by Anthropic.',
     });
   } catch { res.status(500).json({ error: 'Unable to load personal AI connections' }); }
 });
