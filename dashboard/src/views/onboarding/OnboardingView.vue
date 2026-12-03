@@ -190,6 +190,20 @@
           </div>
         </div>
 
+        <!-- Step 3: Choose a plan -->
+        <div v-if="currentStep === 3" class="p-8">
+          <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Choose your plan</h2>
+            <p class="text-gray-600 dark:text-gray-400">
+              Start free, or unlock the full job-search toolkit. You can change plans any time from Settings.
+            </p>
+          </div>
+          <BillingPlans onboarding :before-checkout="finishSetup" @loaded="plansEnabled = $event" />
+          <p v-if="!plansEnabled" class="text-center text-sm text-gray-500 dark:text-gray-400">
+            Plans are not available right now. You can continue and pick a plan later in Settings.
+          </p>
+        </div>
+
         <!-- Inline error (actionable; form state is retained) -->
         <div
           v-if="errorMessage"
@@ -226,7 +240,7 @@
             :disabled="isLoading"
             class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {{ isLoading ? 'Completing...' : (errorMessage ? 'Retry' : 'Complete') }}
+            {{ isLoading ? 'Completing...' : (errorMessage ? 'Retry' : (plansEnabled ? 'Continue with Free' : 'Complete')) }}
           </button>
         </div>
       </div>
@@ -240,6 +254,7 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useProjectStore } from '@/stores/projects'
 import { createOnboardingFlow, OnboardingStepError } from '@/utils/onboardingFlow'
+import BillingPlans from '@/components/BillingPlans.vue'
 import squiggleLogo from '@/assets/logos/squiggle.svg'
 
 const router = useRouter()
@@ -247,7 +262,8 @@ const authStore = useAuthStore()
 const projectStore = useProjectStore()
 
 const currentStep = ref(1)
-const totalSteps = 2
+const totalSteps = 3
+const plansEnabled = ref(false)
 const isLoading = ref(false)
 const wantsToCreateSite = ref(false)
 const errorMessage = ref('')
@@ -268,6 +284,8 @@ const canProceed = computed(() => {
   switch (currentStep.value) {
     case 1:
       return projectForm.name.trim().length > 0
+    case 3:
+      return true
     case 2:
       // If they don't want a site, they can proceed
       if (!wantsToCreateSite.value) return true
@@ -320,26 +338,33 @@ const previousStep = () => {
   }
 }
 
+// Creates the project/site and marks onboarding complete. Safe to call more than once
+// (the flow resumes at the first failed step), so it is also used before Stripe Checkout.
+const finishSetup = () =>
+  flow.finish(
+    { name: projectForm.name.trim(), description: projectForm.description },
+    {
+      wantsSite: wantsToCreateSite.value,
+      subdomain: siteConfig.subdomain,
+      siteName: siteConfig.siteName,
+      primaryColor: siteConfig.primaryColor,
+      secondaryColor: siteConfig.secondaryColor
+    }
+  ).catch((error: unknown) => {
+    reportError(error)
+    throw error
+  })
+
 const completeOnboarding = async () => {
   if (isLoading.value) return
   errorMessage.value = ''
   isLoading.value = true
   try {
-    await flow.finish(
-      { name: projectForm.name.trim(), description: projectForm.description },
-      {
-        wantsSite: wantsToCreateSite.value,
-        subdomain: siteConfig.subdomain,
-        siteName: siteConfig.siteName,
-        primaryColor: siteConfig.primaryColor,
-        secondaryColor: siteConfig.secondaryColor
-      }
-    )
+    await finishSetup()
     router.push('/')
-  } catch (error) {
+  } catch {
     // Do not navigate or report success: the user stays here with their input
-    // intact and can retry from the failed step.
-    reportError(error)
+    // intact and can retry from the failed step. finishSetup already set the error.
   } finally {
     isLoading.value = false
   }

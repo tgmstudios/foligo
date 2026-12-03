@@ -128,6 +128,12 @@ test('same attempt retries reuse key while a fresh attempt gets a distinct key',
   expect(mockStripe.checkout.sessions.create.mock.calls.map(([, options]) => options.idempotencyKey)).toEqual([`checkout:u1:price_pro:${attemptA}`, `checkout:u1:price_pro:${attemptA}`, `checkout:u1:price_pro:${attemptB}`]);
 });
 
+test('checkout allows promotion codes and only whitelisted return targets', async () => {
+  await request(app()).post('/billing/checkout').send({ planKey: 'pro', attemptId: attemptA, returnTo: 'onboarding' }).expect(200);
+  expect(mockStripe.checkout.sessions.create).toHaveBeenCalledWith(expect.objectContaining({ allow_promotion_codes: true, success_url: expect.stringMatching(/\/\?billing=success$/) }), expect.anything());
+  await request(app()).post('/billing/checkout').send({ planKey: 'pro', attemptId: attemptB, returnTo: 'https://evil.example' }).expect(400);
+});
+
 test('checkout requires a UUID attempt ID', async () => {
   await request(app()).post('/billing/checkout').send({ planKey: 'pro' }).expect(400);
   await request(app()).post('/billing/checkout').send({ planKey: 'pro', attemptId: 'bad/id' }).expect(400);

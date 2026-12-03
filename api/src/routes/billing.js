@@ -9,6 +9,12 @@ const { getUserPlan } = require('../services/billing/entitlements');
 const frontend = () => (process.env.FRONTEND_URL || 'https://app.foligo.org').replace(/\/$/, '');
 const fail = (res, error, message) => res.status(error.status || 500).json({ error: error.status === 503 ? error.message : message });
 
+// Where Stripe Checkout sends the user back to (whitelisted; never taken from the client).
+const RETURN_PATHS = {
+  settings: { success: '/settings?billing=success', cancel: '/settings?billing=cancelled' },
+  onboarding: { success: '/?billing=success', cancel: '/settings?billing=cancelled' },
+};
+
 // Authenticated routes (mounted behind authenticateToken).
 const router = express.Router();
 
@@ -31,7 +37,7 @@ router.get('/plans', async (req, res) => {
   } catch { res.status(500).json({ error: 'Unable to load billing' }); }
 });
 
-router.post('/checkout', [body('planKey').isString().isLength({ min: 1, max: 64 }), body('attemptId').isUUID(), handleValidation], async (req, res) => {
+router.post('/checkout', [body('planKey').isString().isLength({ min: 1, max: 64 }), body('attemptId').isUUID(), body('returnTo').optional().isIn(['settings', 'onboarding']), handleValidation], async (req, res) => {
   try {
     const plan = billing.findPlan(req.body.planKey);
     if (!plan?.priceId) return res.status(400).json({ error: 'Unknown plan' });
@@ -40,11 +46,14 @@ router.post('/checkout', [body('planKey').isString().isLength({ min: 1, max: 64 
     if (existing && ['active', 'trialing', 'past_due'].includes(existing.status)) {
       return res.status(409).json({ error: 'You already have a subscription. Use the billing portal to change plans.' });
     }
+    const returnTo = RETURN_PATHS[req.body.returnTo] || RETURN_PATHS.settings;
     const customer = await billing.getOrCreateCustomer(req.user);
     const session = await billing.stripe().checkout.sessions.create({
       mode: 'subscription', customer, line_items: [{ price: plan.priceId, quantity: 1 }],
       client_reference_id: req.user.id, subscription_data: { metadata: { userId: req.user.id } },
-      success_url: `${frontend()}/settings?billing=success`, cancel_url: `${frontend()}/settings?billing=cancelled`,
+      // Lets customers enter promotion codes (e.g. UNFOLD5: first month of Student for $5) at checkout.
+      allow_promotion_codes: true,
+      success_url: `${frontend()}${returnTo.success}`, cancel_url: `${frontend()}${returnTo.cancel}`,
     }, { idempotencyKey: `checkout:${req.user.id}:${plan.priceId}:${req.body.attemptId}` });
     if (session.status && session.status !== 'open') return res.status(409).json({ error: 'This checkout attempt is no longer open. Start a new checkout.' });
     res.json({ url: session.url });

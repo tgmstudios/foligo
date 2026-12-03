@@ -27,3 +27,8 @@ Subscriptions map to the existing per-user server AI allowance (`UserAiUsagePoli
 - Dashboard: `BillingPlans.vue` on the User Settings page lists plans, starts Checkout and opens the portal. It hides itself when `STRIPE_SECRET_KEY` is unset.
 - Local webhooks: `pnpm dev` also runs `api/scripts/stripe-listen.js` (`pnpm --filter foligo-api run dev:stripe`). It uses the Stripe CLI (`~/.local/bin/stripe` or on PATH) with the sandbox key, forwards events to the local API, and saves `STRIPE_WEBHOOK_SECRET` to `api/.env` (restarting the API when it changes). It exits quietly if the key isn't an `sk_test_` key or the CLI is missing.
 - Not included: tax and invoice configuration (handle in Stripe).
+
+## Production (live) setup
+- Live objects: products `Foligo Idle Hosting` / `Foligo Student Plan`, monthly prices with lookup keys `foligo_idle_monthly` ($1.50) / `foligo_student_monthly` ($14), a webhook endpoint for `https://api.foligo.org/api/billing/webhook`, and a Customer Portal configuration.
+- Promo code `UNFOLD5`: $9 off the Student plan, once (first month = $5). Checkout sets `allow_promotion_codes`; the onboarding plans step and Settings both say codes are entered at checkout.
+- Production env: `STRIPE_SECRET_KEY` (live key), `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_IDLE`, `STRIPE_PRICE_STUDENT`. Keep these in the production secret store, never in git.
