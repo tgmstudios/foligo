@@ -710,34 +710,41 @@ defineExpose({ open, close })
   min-height: 0;
   flex: 1 1 auto;
 }
- .creator-backdrop { transition: background-color 700ms ease, backdrop-filter 700ms ease; }
+.creator-backdrop { transition: background-color 700ms ease, backdrop-filter 700ms ease; }
 
 @media (max-width: 767px) {
   .creator-overlay { overscroll-behavior: contain; }
-  .creator-overlay > div:nth-child(2) { min-height: 100dvh; align-items: flex-start; padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
+  .creator-overlay > div:first-child { min-height: 100dvh; align-items: flex-start; padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
   .creator-card { min-width: 0; }
   .creator-card[data-view="modal"] { width: 100%; max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .creator-card[data-view="inline"] { height: min(66dvh, 560px); max-height: 72dvh; }
-  .creator-card[data-view="dock"] { position: fixed; inset: auto 8px max(8px, env(safe-area-inset-bottom)) 8px; width: auto; max-width: none; height: min(62dvh, 480px); max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .creator-card[data-view="dock"] { position: fixed; inset: auto 8px max(8px, env(safe-area-inset-bottom)) auto; width: min(360px, calc(100vw - 16px)); max-width: none; height: min(56dvh, 440px); max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .creator-card[data-view="dock"] > .bg-gradient-to-r,
   .creator-card[data-view="inline"] > .bg-gradient-to-r,
-  .creator-card[data-view="modal"] > .bg-gradient-to-r { padding: 8px 10px; }
+  .creator-card[data-view="modal"] > .bg-gradient-to-r,
+  .creator-card[data-view="fullscreen"] > .bg-gradient-to-r { padding: 8px 10px; }
   .creator-card .bg-gradient-to-r h3 { font-size: 15px; line-height: 1.25; }
   .creator-card .bg-gradient-to-r p { font-size: 11px; line-height: 1.3; }
   .creator-card .creator-ctl { min-width: 44px; min-height: 44px; justify-content: center; padding: 8px; }
-  .creator-card .creator-chat { min-width: 0; padding: 8px 10px; }
+  .creator-card .creator-chat { min-width: 0; padding: 8px 10px; overflow-y: auto; overscroll-behavior: contain; }
   .creator-card .creator-chat > div:first-child { margin-bottom: 6px; }
   .creator-card .creator-chat > div:first-child :deep(.flex.items-center.gap-2) { gap: 6px; }
-  .creator-card .creator-chat > div:first-child :deep(select) { height: 40px; }
-  .creator-card .creator-chat > div:first-child :deep(button) { min-height: 40px; padding: 6px 9px; white-space: nowrap; }
+  .creator-card .creator-chat > div:first-child :deep(select) { height: 44px; font-size: 16px; }
+  .creator-card .creator-chat > div:first-child :deep(button) { min-height: 44px; padding: 6px 9px; white-space: nowrap; }
   .creator-card[data-view="inline"]:has(.creator-chat > .space-y-4) { height: auto; max-height: min(72dvh, 560px); }
   .creator-card .creator-chat [class*="text-center py-6"] { padding-top: 6px; padding-bottom: 6px; }
   .creator-card .creator-chat [class*="grid-cols-2"] { gap: 8px; }
-  .creator-card .creator-chat [class*="grid-cols-2"] button { min-height: 88px; padding: 8px; }
+  .creator-card .creator-chat [class*="grid-cols-2"] button { min-height: 72px; padding: 8px; }
   .creator-card .creator-chat [class*="grid-cols-2"] svg { width: 26px; height: 26px; margin-bottom: 4px; }
-  .creator-card .creator-chat textarea { min-width: 0; min-height: 44px; font-size: 16px; }
+  .creator-card .creator-chat textarea { min-width: 0; min-height: 64px; font-size: 16px; line-height: 1.4; }
   .creator-card .creator-chat textarea + button { min-width: 52px; }
   .creator-card[data-view="dock"] .creator-chat { padding: 6px 8px; }
   .creator-card[data-view="dock"] .creator-messages { max-height: none; }
+  .creator-card[data-view="fullscreen"] { width: 100%; height: 100dvh; max-height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .creator-card .creator-chat [class*="text-center py-6"] h4 { font-size: 15px; margin-bottom: 8px; }
+  .creator-card .creator-chat [class*="text-center py-6"] > p { margin-bottom: 12px; font-size: 12px; }
+  .creator-card .creator-chat [class*="grid-cols-2"] button p { display: none; }
+  .creator-card .creator-chat > div:last-child { flex-shrink: 0; }
+  .creator-card[data-view="dock"] .creator-chat [class*="text-center py-6"] > p { display: none; }
 }
 </style>
