@@ -27,6 +27,10 @@ const billingEnabled = plans.billingEnabled;
 async function applyPolicy(tx, userId, plan) {
   const limits = plans.policyLimits(plan);
   await userLock(tx, userId);
+  // An administrator-granted usage exemption (explicit row with unlimited=true)
+  // must survive Stripe sync; subscription events never revoke it.
+  const existing = await tx.userAiUsagePolicy.findUnique({ where: { userId } });
+  if (existing?.unlimited === true) return;
   await tx.userAiUsagePolicy.upsert({ where: { userId }, create: { userId, ...limits }, update: limits });
 }
 
