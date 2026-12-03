@@ -9,6 +9,7 @@ const swaggerJsdoc = require('swagger-jsdoc');
 
 // Import routes
 const authRoutes = require('./routes/auth/auth');
+const { aiRateLimiter, aiAgentRateLimiter } = require('./middleware/ai-rate-limit');
 const userRoutes = require('./routes/users');
 const projectsCrudRoutes = require('./routes/projects/projects-crud');
 const projectsSiteConfigRoutes = require('./routes/projects/projects-site-config');
@@ -244,7 +245,9 @@ app.use('/api/projects', authenticateToken, require('./routes/projects/site-buil
 app.use('/api/analytics', authenticateToken, analyticsRoutes);
 app.use('/api', authenticateToken, contentCrudRoutes); // Protected content routes
 app.use('/api', authenticateToken, contentOrderRoutes); // Content reorder routes
+app.use('/api/content/:id/chat', authenticateToken, aiRateLimiter); // per-user limit on content AI chat
 app.use('/api', authenticateToken, contentChatRoutes); // Content AI chat route
+app.use('/api/ai', authenticateToken, aiRateLimiter); // per-user AI rate limit (skips /agent and /personal)
 app.use('/api/ai', authenticateToken, aiChatSessionRoutes); // Persistent editor/content-creator chats
 app.use('/api', authenticateToken, contentLinksRoutes); // Content links routes
 app.use('/api', authenticateToken, contentTagsRoutes); // Content tags routes
@@ -261,7 +264,7 @@ app.use('/api/billing', authenticateToken, require('./routes/billing'));
 app.use('/api/ai/personal', authenticateToken, require('./routes/ai/personal-ai'));
 app.use('/api/admin/ai-billing', authenticateToken, require('./routes/admin/admin-ai-billing'));
 // Extension page-filling agent (streaming, tool-calling)
-app.use('/api/ai/agent', authenticateToken, requireFeature('goApply'), extensionAgentRoutes);
+app.use('/api/ai/agent', authenticateToken, aiAgentRateLimiter, requireFeature('goApply'), extensionAgentRoutes);
 // Old upload route deprecated - use /api/media instead
 // app.use('/api/upload', authenticateToken, uploadRoutes);
 // Media routes - most require auth, but /view endpoint is public
@@ -273,6 +276,7 @@ app.get('/api/resume/documents/:id/score', authenticateToken, resumeScoring.getL
 app.post('/api/resume/documents/:id/score', authenticateToken, resumeScoring.scoreResume);
 // GoApply routes - require authentication and the Student plan (cover letters / job assistant / tracker)
 app.use('/api/goapply/cover-letters', authenticateToken, requireFeature('coverLetters'));
+app.use('/api/goapply', authenticateToken, aiRateLimiter);
 app.use('/api/goapply', authenticateToken, requireFeature('goApply'));
 app.use('/api/goapply', authenticateToken, goapplyJobAssistantRoutes);
 app.use('/api/goapply', authenticateToken, goapplyProfileRoutes);
