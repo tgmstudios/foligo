@@ -1,0 +1,1267 @@
+{
+ "p1": {
+  "hash": "bef618e7d0fd",
+  "duration": 10.217,
+  "words": [
+   {
+    "w": "Think",
+    "start": 0,
+    "end": 0.221
+   },
+   {
+    "w": "about",
+    "start": 0.267,
+    "end": 0.441
+   },
+   {
+    "w": "the",
+    "start": 0.464,
+    "end": 0.534
+   },
+   {
+    "w": "best",
+    "start": 0.58,
+    "end": 0.801
+   },
+   {
+    "w": "thing",
+    "start": 0.836,
+    "end": 0.987
+   },
+   {
+    "w": "you",
+    "start": 1.033,
+    "end": 1.126
+   },
+   {
+    "w": "worked",
+    "start": 1.184,
+    "end": 1.405
+   },
+   {
+    "w": "on",
+    "start": 1.44,
+    "end": 1.521
+   },
+   {
+    "w": "this",
+    "start": 1.556,
+    "end": 1.695
+   },
+   {
+    "w": "year.",
+    "start": 1.753,
+    "end": 2.101
+   },
+   {
+    "w": "The",
+    "start": 2.496,
+    "end": 2.624
+   },
+   {
+    "w": "project",
+    "start": 2.682,
+    "end": 3.065
+   },
+   {
+    "w": "you",
+    "start": 3.1,
+    "end": 3.17
+   },
+   {
+    "w": "poured",
+    "start": 3.228,
+    "end": 3.437
+   },
+   {
+    "w": "yourself",
+    "start": 3.46,
+    "end": 3.75
+   },
+   {
+    "w": "into.",
+    "start": 3.796,
+    "end": 4.365
+   },
+   {
+    "w": "The",
+    "start": 4.818,
+    "end": 4.946
+   },
+   {
+    "w": "late",
+    "start": 5.004,
+    "end": 5.19
+   },
+   {
+    "w": "night",
+    "start": 5.236,
+    "end": 5.445
+   },
+   {
+    "w": "it",
+    "start": 5.492,
+    "end": 5.561
+   },
+   {
+    "w": "all",
+    "start": 5.608,
+    "end": 5.712
+   },
+   {
+    "w": "came",
+    "start": 5.759,
+    "end": 5.944
+   },
+   {
+    "w": "together.",
+    "start": 5.991,
+    "end": 6.594
+   },
+   {
+    "w": "Right",
+    "start": 7.314,
+    "end": 7.523
+   },
+   {
+    "w": "now,",
+    "start": 7.57,
+    "end": 7.906
+   },
+   {
+    "w": "you",
+    "start": 7.953,
+    "end": 8.057
+   },
+   {
+    "w": "remember",
+    "start": 8.127,
+    "end": 8.487
+   },
+   {
+    "w": "every",
+    "start": 8.603,
+    "end": 8.893
+   },
+   {
+    "w": "detail.",
+    "start": 8.963,
+    "end": 10.217
+   }
+  ]
+ },
+ "p2": {
+  "hash": "a3f1850a7abf",
+  "duration": 2.694,
+  "words": [
+   {
+    "w": "A",
+    "start": 0,
+    "end": 0.093
+   },
+   {
+    "w": "semester",
+    "start": 0.163,
+    "end": 0.534
+   },
+   {
+    "w": "later?",
+    "start": 0.58,
+    "end": 0.964
+   },
+   {
+    "w": "Just",
+    "start": 1.3,
+    "end": 1.463
+   },
+   {
+    "w": "the",
+    "start": 1.486,
+    "end": 1.556
+   },
+   {
+    "w": "gist.",
+    "start": 1.602,
+    "end": 2.694
+   }
+  ]
+ },
+ "p3": {
+  "hash": "2866187bc0e8",
+  "duration": 7.059,
+  "words": [
+   {
+    "w": "Then,",
+    "start": 0,
+    "end": 0.325
+   },
+   {
+    "w": "on",
+    "start": 0.464,
+    "end": 0.627
+   },
+   {
+    "w": "interview",
+    "start": 0.697,
+    "end": 1.045
+   },
+   {
+    "w": "day:",
+    "start": 1.091,
+    "end": 1.509
+   },
+   {
+    "w": "“Tell",
+    "start": 2.136,
+    "end": 2.461
+   },
+   {
+    "w": "me",
+    "start": 2.508,
+    "end": 2.577
+   },
+   {
+    "w": "about",
+    "start": 2.601,
+    "end": 2.775
+   },
+   {
+    "w": "a",
+    "start": 2.798,
+    "end": 2.821
+   },
+   {
+    "w": "project",
+    "start": 2.868,
+    "end": 3.228
+   },
+   {
+    "w": "you're",
+    "start": 3.262,
+    "end": 3.448
+   },
+   {
+    "w": "proud",
+    "start": 3.483,
+    "end": 3.785
+   },
+   {
+    "w": "of.”",
+    "start": 3.843,
+    "end": 4.214
+   },
+   {
+    "w": "…And",
+    "start": 4.284,
+    "end": 4.598
+   },
+   {
+    "w": "all",
+    "start": 4.656,
+    "end": 4.76
+   },
+   {
+    "w": "you've",
+    "start": 4.807,
+    "end": 4.981
+   },
+   {
+    "w": "got",
+    "start": 5.016,
+    "end": 5.201
+   },
+   {
+    "w": "is",
+    "start": 5.259,
+    "end": 5.341
+   },
+   {
+    "w": "the",
+    "start": 5.387,
+    "end": 5.457
+   },
+   {
+    "w": "title.",
+    "start": 5.515,
+    "end": 7.059
+   }
+  ]
+ },
+ "p4": {
+  "hash": "0c07d66763f6",
+  "duration": 3.483,
+  "words": [
+   {
+    "w": "So",
+    "start": 0,
+    "end": 0.186
+   },
+   {
+    "w": "your",
+    "start": 0.244,
+    "end": 0.372
+   },
+   {
+    "w": "resume",
+    "start": 0.418,
+    "end": 0.755
+   },
+   {
+    "w": "says:",
+    "start": 0.801,
+    "end": 1.277
+   },
+   {
+    "w": "“Worked",
+    "start": 1.382,
+    "end": 1.788
+   },
+   {
+    "w": "on",
+    "start": 1.823,
+    "end": 1.892
+   },
+   {
+    "w": "a",
+    "start": 1.939,
+    "end": 1.974
+   },
+   {
+    "w": "team",
+    "start": 2.02,
+    "end": 2.206
+   },
+   {
+    "w": "project.”",
+    "start": 2.264,
+    "end": 3.483
+   }
+  ]
+ },
+ "c1": {
+  "hash": "ec88db86ef98",
+  "duration": 9.52,
+  "words": [
+   {
+    "w": "Your",
+    "start": 0,
+    "end": 0.186
+   },
+   {
+    "w": "work",
+    "start": 0.232,
+    "end": 0.406
+   },
+   {
+    "w": "was",
+    "start": 0.453,
+    "end": 0.557
+   },
+   {
+    "w": "good.",
+    "start": 0.604,
+    "end": 1.033
+   },
+   {
+    "w": "Nobody",
+    "start": 1.277,
+    "end": 1.556
+   },
+   {
+    "w": "captured",
+    "start": 1.602,
+    "end": 1.997
+   },
+   {
+    "w": "it",
+    "start": 2.032,
+    "end": 2.101
+   },
+   {
+    "w": "while",
+    "start": 2.136,
+    "end": 2.31
+   },
+   {
+    "w": "it",
+    "start": 2.345,
+    "end": 2.392
+   },
+   {
+    "w": "was",
+    "start": 2.426,
+    "end": 2.508
+   },
+   {
+    "w": "fresh.",
+    "start": 2.554,
+    "end": 3.065
+   },
+   {
+    "w": "Portfolio",
+    "start": 3.46,
+    "end": 3.982
+   },
+   {
+    "w": "sites",
+    "start": 4.052,
+    "end": 4.354
+   },
+   {
+    "w": "and",
+    "start": 4.389,
+    "end": 4.47
+   },
+   {
+    "w": "resume",
+    "start": 4.528,
+    "end": 4.83
+   },
+   {
+    "w": "tools",
+    "start": 4.876,
+    "end": 5.12
+   },
+   {
+    "w": "show",
+    "start": 5.166,
+    "end": 5.329
+   },
+   {
+    "w": "up",
+    "start": 5.375,
+    "end": 5.457
+   },
+   {
+    "w": "when",
+    "start": 5.492,
+    "end": 5.596
+   },
+   {
+    "w": "you're",
+    "start": 5.619,
+    "end": 5.793
+   },
+   {
+    "w": "already",
+    "start": 5.828,
+    "end": 6.223
+   },
+   {
+    "w": "job",
+    "start": 6.281,
+    "end": 6.513
+   },
+   {
+    "w": "hunting,",
+    "start": 6.56,
+    "end": 6.989
+   },
+   {
+    "w": "and",
+    "start": 7.012,
+    "end": 7.152
+   },
+   {
+    "w": "by",
+    "start": 7.198,
+    "end": 7.303
+   },
+   {
+    "w": "then,",
+    "start": 7.349,
+    "end": 7.767
+   },
+   {
+    "w": "the",
+    "start": 7.988,
+    "end": 8.092
+   },
+   {
+    "w": "story's",
+    "start": 8.139,
+    "end": 8.487
+   },
+   {
+    "w": "gone.",
+    "start": 8.533,
+    "end": 9.52
+   }
+  ]
+ },
+ "c2": {
+  "hash": "0e3cac037ca6",
+  "duration": 4.226,
+  "words": [
+   {
+    "w": "Writing",
+    "start": 0,
+    "end": 0.302
+   },
+   {
+    "w": "about",
+    "start": 0.337,
+    "end": 0.499
+   },
+   {
+    "w": "yourself",
+    "start": 0.522,
+    "end": 0.813
+   },
+   {
+    "w": "is",
+    "start": 0.871,
+    "end": 0.952
+   },
+   {
+    "w": "hard.",
+    "start": 1.01,
+    "end": 1.428
+   },
+   {
+    "w": "Talking",
+    "start": 1.765,
+    "end": 2.078
+   },
+   {
+    "w": "about",
+    "start": 2.125,
+    "end": 2.287
+   },
+   {
+    "w": "what",
+    "start": 2.31,
+    "end": 2.415
+   },
+   {
+    "w": "you",
+    "start": 2.45,
+    "end": 2.519
+   },
+   {
+    "w": "did?",
+    "start": 2.566,
+    "end": 2.926
+   },
+   {
+    "w": "Easy.",
+    "start": 3.32,
+    "end": 4.226
+   }
+  ]
+ },
+ "s0": {
+  "hash": "c3523d452543",
+  "duration": 1.022,
+  "words": [
+   {
+    "w": "Meet",
+    "start": 0,
+    "end": 0.209
+   },
+   {
+    "w": "Foleego.",
+    "start": 0.244,
+    "end": 1.022
+   }
+  ]
+ },
+ "s1": {
+  "hash": "9aa0e9183111",
+  "duration": 9.242,
+  "words": [
+   {
+    "w": "When",
+    "start": 0,
+    "end": 0.163
+   },
+   {
+    "w": "you",
+    "start": 0.197,
+    "end": 0.267
+   },
+   {
+    "w": "finish",
+    "start": 0.325,
+    "end": 0.546
+   },
+   {
+    "w": "a",
+    "start": 0.592,
+    "end": 0.615
+   },
+   {
+    "w": "project,",
+    "start": 0.662,
+    "end": 1.045
+   },
+   {
+    "w": "just",
+    "start": 1.068,
+    "end": 1.242
+   },
+   {
+    "w": "talk.",
+    "start": 1.289,
+    "end": 1.788
+   },
+   {
+    "w": "Foleego's",
+    "start": 2.786,
+    "end": 3.228
+   },
+   {
+    "w": "AI",
+    "start": 3.286,
+    "end": 3.576
+   },
+   {
+    "w": "interviewer",
+    "start": 3.646,
+    "end": 4.063
+   },
+   {
+    "w": "asks",
+    "start": 4.133,
+    "end": 4.47
+   },
+   {
+    "w": "what",
+    "start": 4.516,
+    "end": 4.656
+   },
+   {
+    "w": "a",
+    "start": 4.702,
+    "end": 4.725
+   },
+   {
+    "w": "recruiter",
+    "start": 4.783,
+    "end": 5.166
+   },
+   {
+    "w": "would:",
+    "start": 5.213,
+    "end": 5.596
+   },
+   {
+    "w": "what",
+    "start": 5.991,
+    "end": 6.165
+   },
+   {
+    "w": "was",
+    "start": 6.211,
+    "end": 6.374
+   },
+   {
+    "w": "the",
+    "start": 6.42,
+    "end": 6.502
+   },
+   {
+    "w": "hardest",
+    "start": 6.56,
+    "end": 6.861
+   },
+   {
+    "w": "part,",
+    "start": 6.908,
+    "end": 7.291
+   },
+   {
+    "w": "and",
+    "start": 7.442,
+    "end": 7.57
+   },
+   {
+    "w": "how",
+    "start": 7.616,
+    "end": 7.721
+   },
+   {
+    "w": "did",
+    "start": 7.755,
+    "end": 7.848
+   },
+   {
+    "w": "you",
+    "start": 7.883,
+    "end": 7.953
+   },
+   {
+    "w": "handle",
+    "start": 7.999,
+    "end": 8.255
+   },
+   {
+    "w": "it?",
+    "start": 8.29,
+    "end": 9.242
+   }
+  ]
+ },
+ "s2": {
+  "hash": "ac39265b1a54",
+  "duration": 4.319,
+  "words": [
+   {
+    "w": "Then",
+    "start": 0,
+    "end": 0.197
+   },
+   {
+    "w": "it",
+    "start": 0.244,
+    "end": 0.313
+   },
+   {
+    "w": "turns",
+    "start": 0.337,
+    "end": 0.557
+   },
+   {
+    "w": "your",
+    "start": 0.592,
+    "end": 0.697
+   },
+   {
+    "w": "answers",
+    "start": 0.743,
+    "end": 1.068
+   },
+   {
+    "w": "into",
+    "start": 1.115,
+    "end": 1.265
+   },
+   {
+    "w": "a",
+    "start": 1.335,
+    "end": 1.358
+   },
+   {
+    "w": "polished",
+    "start": 1.405,
+    "end": 1.776
+   },
+   {
+    "w": "portfolio",
+    "start": 1.8,
+    "end": 2.276
+   },
+   {
+    "w": "page,",
+    "start": 2.322,
+    "end": 2.728
+   },
+   {
+    "w": "published",
+    "start": 2.879,
+    "end": 3.239
+   },
+   {
+    "w": "on",
+    "start": 3.262,
+    "end": 3.32
+   },
+   {
+    "w": "the",
+    "start": 3.355,
+    "end": 3.425
+   },
+   {
+    "w": "web.",
+    "start": 3.471,
+    "end": 4.319
+   }
+  ]
+ },
+ "s3": {
+  "hash": "1acc7079d4bd",
+  "duration": 10.449,
+  "words": [
+   {
+    "w": "Applying",
+    "start": 0,
+    "end": 0.464
+   },
+   {
+    "w": "somewhere?",
+    "start": 0.522,
+    "end": 1.068
+   },
+   {
+    "w": "Foleego",
+    "start": 1.463,
+    "end": 1.834
+   },
+   {
+    "w": "writes",
+    "start": 1.881,
+    "end": 2.136
+   },
+   {
+    "w": "resume",
+    "start": 2.194,
+    "end": 2.496
+   },
+   {
+    "w": "bullets",
+    "start": 2.531,
+    "end": 2.833
+   },
+   {
+    "w": "from",
+    "start": 2.868,
+    "end": 2.995
+   },
+   {
+    "w": "your",
+    "start": 3.042,
+    "end": 3.158
+   },
+   {
+    "w": "own",
+    "start": 3.228,
+    "end": 3.437
+   },
+   {
+    "w": "words,",
+    "start": 3.495,
+    "end": 4.075
+   },
+   {
+    "w": "tailored",
+    "start": 4.133,
+    "end": 4.505
+   },
+   {
+    "w": "to",
+    "start": 4.54,
+    "end": 4.598
+   },
+   {
+    "w": "the",
+    "start": 4.644,
+    "end": 4.714
+   },
+   {
+    "w": "job,",
+    "start": 4.772,
+    "end": 5.294
+   },
+   {
+    "w": "plus",
+    "start": 5.515,
+    "end": 5.724
+   },
+   {
+    "w": "a",
+    "start": 5.759,
+    "end": 5.793
+   },
+   {
+    "w": "cover",
+    "start": 5.84,
+    "end": 6.084
+   },
+   {
+    "w": "letter.",
+    "start": 6.13,
+    "end": 6.583
+   },
+   {
+    "w": "And",
+    "start": 6.978,
+    "end": 7.117
+   },
+   {
+    "w": "the",
+    "start": 7.163,
+    "end": 7.233
+   },
+   {
+    "w": "Go-Apply",
+    "start": 7.291,
+    "end": 7.779
+   },
+   {
+    "w": "extension",
+    "start": 7.837,
+    "end": 8.313
+   },
+   {
+    "w": "helps",
+    "start": 8.371,
+    "end": 8.615
+   },
+   {
+    "w": "fill",
+    "start": 8.661,
+    "end": 8.812
+   },
+   {
+    "w": "out",
+    "start": 8.858,
+    "end": 8.963
+   },
+   {
+    "w": "the",
+    "start": 8.998,
+    "end": 9.067
+   },
+   {
+    "w": "application.",
+    "start": 9.125,
+    "end": 10.449
+   }
+  ]
+ },
+ "s4": {
+  "hash": "9047c7b91f46",
+  "duration": 2.276,
+  "words": [
+   {
+    "w": "Tell",
+    "start": 0,
+    "end": 0.209
+   },
+   {
+    "w": "it",
+    "start": 0.255,
+    "end": 0.325
+   },
+   {
+    "w": "once.",
+    "start": 0.383,
+    "end": 0.801
+   },
+   {
+    "w": "Use",
+    "start": 0.987,
+    "end": 1.207
+   },
+   {
+    "w": "it",
+    "start": 1.242,
+    "end": 1.312
+   },
+   {
+    "w": "everywhere.",
+    "start": 1.358,
+    "end": 2.276
+   }
+  ]
+ },
+ "v1": {
+  "hash": "d85e822e9a65",
+  "duration": 10.403,
+  "words": [
+   {
+    "w": "Start",
+    "start": 0,
+    "end": 0.302
+   },
+   {
+    "w": "free.",
+    "start": 0.36,
+    "end": 0.778
+   },
+   {
+    "w": "When",
+    "start": 1.405,
+    "end": 1.556
+   },
+   {
+    "w": "the",
+    "start": 1.591,
+    "end": 1.66
+   },
+   {
+    "w": "job",
+    "start": 1.73,
+    "end": 1.962
+   },
+   {
+    "w": "hunt",
+    "start": 2.009,
+    "end": 2.159
+   },
+   {
+    "w": "is",
+    "start": 2.194,
+    "end": 2.276
+   },
+   {
+    "w": "on,",
+    "start": 2.334,
+    "end": 2.728
+   },
+   {
+    "w": "the",
+    "start": 2.949,
+    "end": 3.065
+   },
+   {
+    "w": "Student",
+    "start": 3.111,
+    "end": 3.39
+   },
+   {
+    "w": "plan",
+    "start": 3.425,
+    "end": 3.669
+   },
+   {
+    "w": "is",
+    "start": 3.715,
+    "end": 3.796
+   },
+   {
+    "w": "fourteen",
+    "start": 3.901,
+    "end": 4.307
+   },
+   {
+    "w": "dollars",
+    "start": 4.354,
+    "end": 4.679
+   },
+   {
+    "w": "a",
+    "start": 4.714,
+    "end": 4.737
+   },
+   {
+    "w": "month",
+    "start": 4.783,
+    "end": 4.981
+   },
+   {
+    "w": "for",
+    "start": 5.027,
+    "end": 5.143
+   },
+   {
+    "w": "all",
+    "start": 5.201,
+    "end": 5.375
+   },
+   {
+    "w": "of",
+    "start": 5.422,
+    "end": 5.468
+   },
+   {
+    "w": "it.",
+    "start": 5.515,
+    "end": 5.77
+   },
+   {
+    "w": "Done",
+    "start": 6.618,
+    "end": 6.827
+   },
+   {
+    "w": "searching?",
+    "start": 6.861,
+    "end": 7.384
+   },
+   {
+    "w": "Keep",
+    "start": 7.837,
+    "end": 8.011
+   },
+   {
+    "w": "your",
+    "start": 8.057,
+    "end": 8.162
+   },
+   {
+    "w": "portfolio",
+    "start": 8.208,
+    "end": 8.684
+   },
+   {
+    "w": "live",
+    "start": 8.731,
+    "end": 8.998
+   },
+   {
+    "w": "for",
+    "start": 9.033,
+    "end": 9.137
+   },
+   {
+    "w": "a",
+    "start": 9.172,
+    "end": 9.207
+   },
+   {
+    "w": "dollar",
+    "start": 9.253,
+    "end": 9.509
+   },
+   {
+    "w": "fifty.",
+    "start": 9.555,
+    "end": 10.403
+   }
+  ]
+ },
+ "v2": {
+  "hash": "789d4c3b349f",
+  "duration": 5.573,
+  "words": [
+   {
+    "w": "And",
+    "start": 0,
+    "end": 0.174
+   },
+   {
+    "w": "right",
+    "start": 0.232,
+    "end": 0.406
+   },
+   {
+    "w": "now,",
+    "start": 0.453,
+    "end": 0.708
+   },
+   {
+    "w": "use",
+    "start": 0.859,
+    "end": 1.057
+   },
+   {
+    "w": "code,",
+    "start": 1.103,
+    "end": 1.533
+   },
+   {
+    "w": "unfold",
+    "start": 1.672,
+    "end": 2.055
+   },
+   {
+    "w": "five,",
+    "start": 2.113,
+    "end": 2.601
+   },
+   {
+    "w": "and",
+    "start": 2.752,
+    "end": 2.879
+   },
+   {
+    "w": "your",
+    "start": 2.926,
+    "end": 3.042
+   },
+   {
+    "w": "first",
+    "start": 3.088,
+    "end": 3.32
+   },
+   {
+    "w": "month",
+    "start": 3.39,
+    "end": 3.622
+   },
+   {
+    "w": "is",
+    "start": 3.669,
+    "end": 3.75
+   },
+   {
+    "w": "just",
+    "start": 3.808,
+    "end": 4.029
+   },
+   {
+    "w": "five",
+    "start": 4.098,
+    "end": 4.342
+   },
+   {
+    "w": "dollars.",
+    "start": 4.377,
+    "end": 5.573
+   }
+  ]
+ },
+ "v3": {
+  "hash": "0ee49f4e4a6f",
+  "duration": 4.272,
+  "words": [
+   {
+    "w": "Go",
+    "start": 0,
+    "end": 0.139
+   },
+   {
+    "w": "to",
+    "start": 0.186,
+    "end": 0.232
+   },
+   {
+    "w": "Foleego",
+    "start": 0.29,
+    "end": 0.662
+   },
+   {
+    "w": "dot",
+    "start": 0.731,
+    "end": 0.882
+   },
+   {
+    "w": "org.",
+    "start": 0.929,
+    "end": 1.254
+   },
+   {
+    "w": "Your",
+    "start": 1.788,
+    "end": 1.939
+   },
+   {
+    "w": "work",
+    "start": 1.997,
+    "end": 2.206
+   },
+   {
+    "w": "has",
+    "start": 2.252,
+    "end": 2.392
+   },
+   {
+    "w": "a",
+    "start": 2.438,
+    "end": 2.473
+   },
+   {
+    "w": "story.",
+    "start": 2.519,
+    "end": 3.042
+   },
+   {
+    "w": "Tell",
+    "start": 3.495,
+    "end": 3.704
+   },
+   {
+    "w": "it",
+    "start": 3.75,
+    "end": 3.808
+   },
+   {
+    "w": "once.",
+    "start": 3.855,
+    "end": 4.272
+   }
+  ]
+ },
+ "_voiceId": "bIHbv24MWmeRgasZH58o"
+}

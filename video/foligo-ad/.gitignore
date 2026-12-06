@@ -1,0 +1,5 @@
+.env
+out/
+node_modules/
+.remotion/
+public/captures/*.webm

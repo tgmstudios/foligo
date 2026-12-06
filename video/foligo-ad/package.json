@@ -1,0 +1,28 @@
+{
+  "name": "foligo-ad",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render FoligoAd out/render.mp4 --codec=h264 --crf=18 && node scripts/master.mjs out/render.mp4 out/foligo-sales-pitch.mp4",
+    "vo": "node scripts/vo.mjs",
+    "voices": "node scripts/voices.mjs",
+    "music": "node scripts/music.mjs",
+    "sfx": "node scripts/sfx.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18.3.32",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}
