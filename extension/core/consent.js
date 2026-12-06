@@ -81,6 +81,8 @@ const Consent = (() => {
     const needed = await checkNeeded();
     if (needed) {
       createModal(onAccept);
+    } else if (onAccept) {
+      onAccept(); // already consented: let startup continue
     }
   }
 

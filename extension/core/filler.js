@@ -1071,7 +1071,9 @@ const Filler = (() => {
           cachedProfileAt = Date.now();
           try { await chrome.storage.local.set({ profile: remote, profileFetchedAt: cachedProfileAt }); } catch (e) {}
           console.debug('[GoApply:Filler] Profile source=api fields=' + Object.keys(remote).length);
-          return cachedProfile;
+          // Return `remote`, not cachedProfile: the storage write above fires the
+          // onChanged listener, which can clear cachedProfile before we get here.
+          return remote;
         }
       } catch (e) {
         // Not authenticated / offline — fall back to whatever's cached locally.

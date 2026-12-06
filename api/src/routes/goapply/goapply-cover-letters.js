@@ -20,8 +20,8 @@ const chatUpload = multer({
   limits: { fileSize: 10 * 1024 * 1024, files: 5 },
 });
 
-const COVER_LETTER_PDF_DIR = path.join(__dirname, '../../generated/cover-letters');
-const COVER_LETTER_STARTER_PATH = path.join(__dirname, '../assets/starter-cover-letter.tex');
+const COVER_LETTER_PDF_DIR = path.join(__dirname, '../../../generated/cover-letters');
+const COVER_LETTER_STARTER_PATH = path.join(__dirname, '../../assets/starter-cover-letter.tex');
 
 async function getStarterCoverLetterContent() {
   return fs.readFile(COVER_LETTER_STARTER_PATH, 'utf8');
