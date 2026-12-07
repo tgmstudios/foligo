@@ -14,6 +14,8 @@ const KIT = {
   stamp: ['rubber stamp hitting paper with a punchy thud', 0.7],
   dissolve: ['soft granular dust disintegration swish, particles scattering away, airy', 2.0],
   ding: ['soft positive notification chime, two notes, warm', 1.0],
+  tapeStop: ['short tape stop, record slowing down to a halt, lo-fi, dry', 0.8],
+  thud: ['single low muffled thud, like a book closing, dry, no reverb', 0.6],
   tick: ['subtle soft wooden tick, UI timeline step', 0.5],
 };
 const force = process.argv.includes('--force');

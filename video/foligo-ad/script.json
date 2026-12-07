@@ -3,37 +3,37 @@
   "id": "p1",
   "act": "problem",
   "text": "Think about the best thing you worked on this year. The project you poured yourself into. The late night it all came together. Right now, you remember every detail.",
-  "hold": 0.1
+  "hold": 0.4
  },
  {
   "id": "p2",
   "act": "problem",
   "text": "A semester later? Just the gist.",
-  "hold": 0.1
+  "hold": 0.4
  },
  {
   "id": "p3",
   "act": "problem",
   "text": "Then, on interview day: “Tell me about a project you're proud of.” …And all you've got is the title.",
-  "hold": 0.5
+  "hold": 0.6
  },
  {
   "id": "p4",
   "act": "resume",
   "text": "So your resume says: “Worked on a team project.”",
-  "hold": 0.4
+  "hold": 1.6
  },
  {
   "id": "c1",
   "act": "cause",
   "text": "Your work was good. Nobody captured it while it was fresh. Portfolio sites and resume tools show up when you're already job hunting, and by then, the story's gone.",
-  "hold": 0.1
+  "hold": 1.1
  },
  {
   "id": "c2",
   "act": "cause",
   "text": "Writing about yourself is hard. Talking about what you did? Easy.",
-  "hold": 0.2
+  "hold": 0.6
  },
  {
   "id": "s0",
@@ -47,39 +47,52 @@
   "act": "demo",
   "text": "When you finish a project, just talk. Foligo's AI interviewer asks what a recruiter would: what was the hardest part, and how did you handle it?",
   "say": "When you finish a project, just talk. Foleego's AI interviewer asks what a recruiter would: what was the hardest part, and how did you handle it?",
-  "hold": 0.3
+  "hold": 0.6
  },
  {
   "id": "s2",
   "act": "demo",
   "text": "Then it turns your answers into a polished portfolio page, published on the web.",
-  "hold": 0.4
+  "hold": 0.7
  },
  {
   "id": "s3",
   "act": "demo",
   "text": "Applying somewhere? Foligo writes resume bullets from your own words, tailored to the job, plus a cover letter. And the GoApply extension helps fill out the application.",
   "say": "Applying somewhere? Foleego writes resume bullets from your own words, tailored to the job, plus a cover letter. And the Go-Apply extension helps fill out the application.",
-  "hold": 0.3
+  "hold": 0.6
  },
  {
   "id": "s4",
   "act": "oneToMany",
   "text": "Tell it once. Use it everywhere.",
-  "hold": 0.4
+  "hold": 0.8
+ },
+ {
+  "id": "s5",
+  "act": "versus",
+  "text": "Resume builders make you write it all yourself. Foligo interviews you, so it's your real story, in your words.",
+  "say": "Resume builders make you write it all yourself. Foleego interviews you, so it's your real story, in your words.",
+  "hold": 0.9
  },
  {
   "id": "v1",
   "act": "pricing",
   "text": "Start free. When the job hunt is on, the Student plan is fourteen dollars a month for all of it. Done searching? Keep your portfolio live for a dollar fifty.",
-  "hold": 0.2
+  "hold": 0.7
+ },
+ {
+  "id": "v1b",
+  "act": "value",
+  "text": "That's your portfolio, resume, cover letters, and application autofill, all from one conversation, for less than a coffee a week.",
+  "hold": 1.8
  },
  {
   "id": "v2",
   "act": "offer",
   "text": "And right now, use code UNFOLD5, and your first month is just five dollars.",
   "say": "And right now, use code, unfold five, and your first month is just five dollars.",
-  "hold": 0.2
+  "hold": 0.7
  },
  {
   "id": "v3",

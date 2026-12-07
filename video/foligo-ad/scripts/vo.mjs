@@ -16,6 +16,7 @@ const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath
 const voiceId = process.env.VOICE_ID || manifest._voiceId;
 if (!voiceId) throw new Error('Set VOICE_ID (run scripts/voices.mjs to choose one).');
 const force = process.argv.includes('--force');
+if (manifest._voiceId === 'own' && !force) throw new Error('The voiceover is the user\'s own recording (scripts/import-own.mjs). Re-run that instead; --force re-voices everything with AI.');
 
 for (const [i, line] of script.entries()) {
   const say = line.say || line.text;

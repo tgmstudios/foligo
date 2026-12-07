@@ -10,10 +10,10 @@ export const captures: Partial<Record<'interview' | 'content' | 'site' | 'resume
   content: { src: 'captures/content.mp4', kind: 'video', url: 'app.foligo.org/studio', zoom: { at: 0, scale: 1.3, x: 62, y: 30 } },
   // Maya's published portfolio and project page (sites app).
   site: { src: 'captures/site.mp4', kind: 'video', url: 'maya-chen.foligo.org' },
-  // Resume tailored by the studio agent to a saved job; Campus Food Rescue bullets in view.
-  resume: { src: 'captures/resume.mp4', kind: 'video', url: 'app.foligo.org/studio/resume', zoom: { at: 0, scale: 1.6, x: 8, y: 75 } },
+  // Resume tailored by the studio agent to a saved job: push in on the compiled PDF (right pane), not the LaTeX.
+  resume: { src: 'captures/resume.mp4', kind: 'video', url: 'app.foligo.org/studio/resume', zoom: { at: 0, scale: 2, x: 100, y: 30 } },
   // Cover letter written by the studio agent for the same job.
-  coverLetter: { src: 'captures/coverLetter.mp4', kind: 'video', url: 'app.foligo.org/studio/cover-letter', zoom: { at: 0, scale: 1.6, x: 8, y: 75 } },
+  coverLetter: { src: 'captures/coverLetter.mp4', kind: 'video', url: 'app.foligo.org/studio/cover-letter', zoom: { at: 0, scale: 2, x: 100, y: 34 } },
   // The GoApply extension autofilling an application from Maya's Foligo profile.
   goapply: { src: 'captures/goapply.mp4', kind: 'video', url: 'careers.greencity.example', startFrom: 15, zoom: { at: 0, scale: 1.2, x: 50, y: 40 } },
 };

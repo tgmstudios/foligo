@@ -5,12 +5,13 @@ import { Problem, Resume } from './scenes/Problem';
 import { Cause } from './scenes/Cause';
 import { Reveal } from './scenes/Reveal';
 import { Demo } from './scenes/Demo';
-import { OneToMany, Pricing, Offer, End } from './scenes/Close';
+import { OneToMany, Pricing, Offer, End, Value } from './scenes/Close';
+import { Versus } from './scenes/Versus';
 import { Captions } from './components/Captions';
 
 const SCENES: Record<string, React.FC<{ act: Act }>> = {
   problem: Problem, resume: Resume, cause: Cause, reveal: Reveal, demo: Demo,
-  oneToMany: OneToMany, pricing: Pricing, offer: Offer, end: End,
+  oneToMany: OneToMany, versus: Versus, pricing: Pricing, value: Value, offer: Offer, end: End,
 };
 const NIGHT = new Set(['problem', 'resume', 'cause']);
 // Scenes whose on-screen type already says the line.

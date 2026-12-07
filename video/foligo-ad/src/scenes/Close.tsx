@@ -98,7 +98,7 @@ export const End: React.FC<{ act: Act }> = ({ act }) => {
   const once = q(0, /^tell$/, 0, 0.75);
   return (
     <Field color={C.indigo}>
-      <Sfx name="shimmer" at={0} volume={0.3} />
+      <Sfx name="whoosh" at={0} volume={0.3} />
       <Sfx name="ding" at={once} volume={0.3} />
       <div style={{ position: 'absolute', left: 120, top: 110, display: 'flex', alignItems: 'center', gap: 18, opacity: ramp(f, 0, 6) }}>
         <div style={{ filter: 'brightness(0) invert(1)' }}><Squiggle size={110} /></div>
@@ -111,6 +111,43 @@ export const End: React.FC<{ act: Act }> = ({ act }) => {
         <Img src={staticFile('brand/qr.svg')} style={{ width: 230, height: 230, display: 'block' }} />
         <div style={{ ...mono(22, C.ink), marginTop: 12, textAlign: 'center' }}>code UNFOLD5</div>
       </div>
+    </Field>
+  );
+};
+
+/** "That's your portfolio, resume, cover letters, and application autofill … less than a coffee a week." */
+export const Value: React.FC<{ act: Act }> = ({ act }) => {
+  const f = useCurrentFrame();
+  const q = cues(act);
+  const items = [
+    { at: q(0, /^portfolio$/, 0, 0.1), label: 'Portfolio' },
+    { at: q(0, /^resume$/, 0, 0.17), label: 'Resume' },
+    { at: q(0, /^cover$/, 0, 0.24), label: 'Cover letters' },
+    { at: q(0, /^autofill/, 0, 0.36), label: 'Autofill' },
+  ];
+  const one = q(0, /^one$/, 0, 0.55);
+  const coffee = q(0, /^coffee$/, 0, 0.85) - 6;
+  const bracket = ramp(f, one - 4, one + 8);
+  return (
+    <Field color={C.paper}>
+      {items.map((it, i) => <Sfx key={i} name="pop" at={it.at} volume={0.28} dur={20} />)}
+      <Sfx name="whoosh" at={one - 4} volume={0.3} />
+      <Sfx name="stamp" at={coffee} volume={0.4} dur={25} />
+      <K at={0} kind="cut" style={{ left: 120, top: 120, ...mono(30, C.inkDim) }}>STUDENT PLAN INCLUDES</K>
+      {items.map((it, i) => (
+        <React.Fragment key={it.label}>
+          <K at={it.at} kind="pop" style={{ left: 120, top: 210 + i * 150, width: 72, height: 72, borderRadius: 36, background: C.indigo, display: 'flex', alignItems: 'center', justifyContent: 'center', ...display(46, C.white, { lineHeight: 1 }) }}>✓</K>
+          <K at={it.at} kind="rise" style={{ left: 220, top: 200 + i * 150, ...display(104, C.ink) }}>{it.label}</K>
+        </React.Fragment>
+      ))}
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        <path d="M 1010 220 C 1060 220, 1060 220, 1060 300 L 1060 590 C 1060 670, 1060 670, 1010 670" fill="none" stroke={C.ink} strokeWidth={7} strokeLinecap="round" strokeDasharray={620} strokeDashoffset={620 * (1 - bracket)} />
+        <line x1={1060} y1={445} x2={1060 + 60 * bracket} y2={445} stroke={C.ink} strokeWidth={7} strokeLinecap="round" />
+      </svg>
+      <K at={one} kind="rise" style={{ left: 1150, top: 395, ...display(96, C.indigo) }}>one conversation</K>
+      <K at={coffee} kind="cut" style={{ left: 120, top: 790, ...mono(30, C.inkDim) }}>$14/MO ≈</K>
+      <K at={coffee} style={{ left: 110, top: 835, ...display(130, C.ink) }}>$3.23/week</K>
+      <K at={coffee + 6} kind="rise" style={{ left: 1150, top: 870, ...display(72, C.ink, { fontWeight: 500 }) }}>less than a coffee.</K>
     </Field>
   );
 };

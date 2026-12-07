@@ -42,6 +42,32 @@ const smoothScroll = (page, sel, dy, ms) => page.evaluate(async ([sel, dy, ms]) 
   await new Promise((done) => { const step = (t) => { const p = Math.min(1, (t - t0) / ms); el.scrollTop = start + dy * (0.5 - Math.cos(Math.PI * p) / 2); p < 1 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
 }, [sel, dy, ms]);
 
+/** Open a studio document with the compiled PDF large: chat collapsed, PDF sidebar closed, fit to width.
+ *  The preview is Chrome's PDF viewer (an <embed>); its controls live in the viewer's extension frame. */
+async function studioPdf(page, url) {
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2500);
+  await page.getByRole('button', { name: 'Collapse chat' }).click().catch(() => {});
+  // PDFs are cleared when the API restarts: recompile if there is no preview yet
+  if (!(await page.locator('embed').count())) {
+    await page.getByRole('button', { name: 'Recompile' }).click();
+    await page.locator('embed').waitFor({ timeout: 120000 });
+  }
+  await page.waitForTimeout(2500);
+  const viewer = page.frames().find((f) => f.url().startsWith('chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai'));
+  if (!viewer) throw new Error('PDF viewer frame not found');
+  await viewer.locator('#sidenavToggle').click();
+  await viewer.locator('#fit').click();
+  await page.mouse.move(1180, 640);
+  await page.waitForTimeout(1500);
+}
+/** Slowly scroll the PDF so the page reads top to bottom. */
+async function pdfBrowse(page, steps) {
+  await page.waitForTimeout(900);
+  for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, 40); await page.waitForTimeout(140); }
+  await page.waitForTimeout(2500);
+}
+
 const CLIPS = {
   // Text Mode interview: Maya starts telling the story; the AI interviewer asks a follow-up.
   interview: (token) => clip('interview', {
@@ -99,31 +125,11 @@ const CLIPS = {
     },
   }),
 
-  // Tailored resume: the studio with the Campus Food Rescue bullets in view.
-  resume: (token) => clip('resume', {
-    token,
-    setup: async ({ page }) => {
-      await page.goto(`${APP}/studio/resume/${IDS.resume}`, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(4000);
-    },
-    body: async ({ page }) => {
-      await page.waitForTimeout(600);
-      await page.mouse.move(400, 600);
-      for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, 50); await page.waitForTimeout(90); }
-      await page.waitForTimeout(2200);
-    },
-  }),
+  // Tailored resume: the compiled PDF (real LaTeX output) in the studio preview, Campus Food Rescue bullets in view.
+  resume: (token) => clip('resume', { token, setup: ({ page }) => studioPdf(page, `${APP}/studio/resume/${IDS.resume}`), body: ({ page }) => pdfBrowse(page, 6) }),
 
-  coverLetter: (token) => clip('coverLetter', {
-    token,
-    setup: async ({ page }) => { await page.goto(`${APP}/studio/cover-letter/${IDS.letter}`, { waitUntil: 'networkidle' }); await page.waitForTimeout(4000); },
-    body: async ({ page }) => {
-      await page.waitForTimeout(600);
-      await page.mouse.move(400, 600);
-      for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, 45); await page.waitForTimeout(90); }
-      await page.waitForTimeout(2200);
-    },
-  }),
+  // Cover letter written by the studio agent for the same job, as the compiled PDF.
+  coverLetter: (token) => clip('coverLetter', { token, setup: ({ page }) => studioPdf(page, `${APP}/studio/cover-letter/${IDS.letter}`), body: ({ page }) => pdfBrowse(page, 9) }),
 
   // The real GoApply extension autofilling an application form from Maya's profile.
   goapply: (token) => clip('goapply', {

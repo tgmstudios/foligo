@@ -32,7 +32,7 @@ export const Cause: React.FC<{ act: Act }> = ({ act }) => {
       {MONTHS.map((_, i) => i % 2 === 0 && <Sfx key={i} name="tick" at={nobody + ((hunting - nobody) * i) / MONTHS.length} volume={0.25} dur={15} />)}
       <Sfx name="pop" at={portfolio} volume={0.3} />
       <Sfx name="pop" at={portfolio + 8} volume={0.3} />
-      <Sfx name="dissolve" at={gone - 4} volume={0.4} />
+      <Sfx name="thud" at={gone} volume={0.5} />
       <Sfx name="typing" at={b2.from + 2} volume={0.2} dur={20} />
       <Sfx name="riser" at={talking - 6} volume={0.7} />
 

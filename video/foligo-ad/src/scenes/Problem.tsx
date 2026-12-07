@@ -45,9 +45,8 @@ export const Problem: React.FC<{ act: Act }> = ({ act }) => {
       <Sfx name="tick" at={year} volume={0.45} />
       <Sfx name="whoosh" at={project - 3} volume={0.3} />
       {NOTES.map((_, i) => i % 3 === 0 && <Sfx key={i} name="pop" at={every + i * 2} volume={0.18} dur={20} />)}
-      <Sfx name="dissolve" at={b2.from} volume={0.45} />
       <Sfx name="stamp" at={tell} volume={0.35} />
-      <Sfx name="dissolve" at={and - 6} volume={0.4} />
+      <Sfx name="tapeStop" at={and - 4} volume={0.45} />
 
       {/* "the best thing / you worked on / this year." */}
       <K at={0} until={project - 2} kind="cut" style={{ left: 140, top: 120, ...mono(28, C.dim) }}>// think about</K>

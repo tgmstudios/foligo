@@ -1,6 +1,6 @@
 # Foligo sales video (Remotion)
 
-A 1:32 B2C sales pitch for Foligo (ENGR 411), 1920×1080 at 30 fps. Its structure is problem → cause → solution (real product demo) → pricing → offer (code UNFOLD5, $5 first month) → CTA (foligo.org).
+A 1:51 B2C sales pitch for Foligo (ENGR 411), 1920×1080 at 30 fps. Its structure is problem → cause → solution (real product demo) → pricing → offer (code UNFOLD5, $5 first month) → CTA (foligo.org).
 This is a standalone npm project, deliberately left out of the pnpm workspace. Install with `npm install` in this folder.
 
 ## Commands
@@ -13,10 +13,15 @@ This is a standalone npm project, deliberately left out of the pnpm workspace. I
 `ffmpeg` is the binary bundled with Remotion: `node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg`. It needs `LD_LIBRARY_PATH` set to that folder. It lacks `fps`, `setpts`, `pad`, `tile` and `volumedetect`, but it has `scale`, `crop`, `trim`, `concat`, `loudnorm` and `libx264`.
 
 ## How timing works
-- `script.json` is the source of truth: 14 lines, each `{ id, act, text, say?, hold? }`.
+- `script.json` is the source of truth: 16 lines, each `{ id, act, text, say?, hold? }`.
   - `text` is what's on screen and in captions; `say` is what's spoken.
   - The brand is pronounced "Foleego". Use that spelling in `say`, never on screen.
-- `npm run vo` sends each line to ElevenLabs TTS with timestamps. The voice is "Will" (`bIHbv24MWmeRgasZH58o`) at speed 1.12, and each clip is normalized to −16 LUFS.
+- **The voiceover is the user's own recording.** The takes are in `public/vo/raw-own/`, and `RECORDING_SCRIPT.md` is the script they read from.
+  - `node scripts/transcribe-own.mjs` runs ElevenLabs Speech-to-Text with word timestamps and caches the result in `raw-own/_stt/`.
+  - `node scripts/import-own.mjs` maps takes to line ids (the `TAKES` table), trims, high-passes, fades and normalizes them to −16 LUFS. It writes `public/vo/<id>.mp3` and aligns word timings to each line's `say` text.
+  - When the user re-records a line: transcribe, update `TAKES`, import, then run `npm run music`.
+  - `npm run vo` now refuses to run (the manifest's `_voiceId` is `own`), because it would replace the user's voice with the AI voice.
+- Legacy AI path: `npm run vo` sends each line to ElevenLabs TTS with timestamps. The voice is "Will" (`bIHbv24MWmeRgasZH58o`) at speed 1.12, and each clip is normalized to −16 LUFS.
   - Output goes to `public/vo/<id>.mp3` and `src/vo-manifest.json` (durations plus word timings).
   - Lines are re-generated only when their text changes (hash).
 - `src/timeline.ts` builds acts and beats from the manifest, so scene lengths follow the voice. `scripts/acts.mjs` mirrors the same math for Node scripts. Keep the two in sync.
@@ -35,6 +40,10 @@ These come from user feedback:
   - Not tailored to CS students; examples stay discipline-neutral.
   - "live on the web" means *living*, so on-screen copy says "published".
   - Every claim and price must be real: see `api/src/services/billing/plans.js`.
+- Audio taste:
+  - Music must not sound corporate or stock. The current bed is a funky indie hip-hop groove (`scripts/music.mjs`).
+  - No repeated "magic" sparkle or granular-dissolve transitions: `shimmer` is used once, at the logo reveal.
+  - Scenes need room to read: punchlines ("meh.", "the story's gone", the coffee price) get long `hold`s in `script.json`.
 - `Sfx` and voiceover `Audio` use `premountFor` and `pauseWhenBuffering`. Don't remove them, or the first second of each clip goes silent in Studio.
 
 ## Captures (real product footage)
@@ -47,6 +56,9 @@ They're recorded by `scripts/capture/record.mjs` from the **local devcontainer s
   - Subdomains are only recognized as `*.foligo.org`. Chromium maps `maya-chen.foligo.org` to 127.0.0.1:3001 with `--host-resolver-rules`.
   - The dev build expects a `/sites` symlink to `/workspace/sites`.
 - GoApply: the real `extension/` loaded unpacked, filling `scripts/capture/apply/index.html` (fictional "GreenCity Partners") served on 8766. Run `python3 -m http.server 8766` in that folder.
+- Resume and cover-letter clips must show the compiled PDF, not the LaTeX.
+  - `studioPdf()` in `record.mjs` collapses the chat, recompiles if the API dropped the PDF, then uses Chrome's PDF viewer frame to close its sidebar and fit the page to width.
+  - `captures.ts` pushes in on the right pane.
 - Resume and cover-letter compiling needs `lualatex` (texlive-luatex, latex-extra).
 
 The demo user is "Maya Chen" (`maya.demo@foligo.local`; credentials in `scripts/capture/lib.mjs`). She needs these local DB rows:
